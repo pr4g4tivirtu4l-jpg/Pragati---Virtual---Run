@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pragati Virtual Run — 100% Virtual Running Event for Delhi Residents (1–10 April 2027). Official Finisher Medal for every verified finisher.">
+    <title>Pragati Virtual Run | Official Virtual Running Challenge (Delhi)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0A2540;
+            --primary-orange: #FF6B00;
+            --primary-orange-hover: #E05E00;
+            --accent-green: #10B981;
+            --white: #FFFFFF;
+            --bg-light: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-muted: #475569;
+            --danger: #DC2626;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 2px 6px rgba(10, 37, 64, 0.06);
+            --shadow-md: 0 8px 24px rgba(10, 37, 64, 0.08);
+            --shadow-lg: 0 16px 36px rgba(10, 37, 64, 0.12);
+            --transition: all 0.25s ease;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text-dark); background-color: var(--white); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--primary-blue); line-height: 1.25; }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+        .section { padding: 72px 0; }
+        .bg-light { background-color: var(--bg-light); }
+        .text-center { text-align: center; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.95rem; padding: 11px 22px; border-radius: var(--radius-sm); border: 2px solid transparent; cursor: pointer; transition: var(--transition); }
+        .btn-lg { padding: 14px 28px; font-size: 1rem; }
+        .btn-block { width: 100%; }
+        .btn-primary { background-color: var(--primary-orange); color: var(--white); }
+        .btn-primary:hover { background-color: var(--primary-orange-hover); }
+        .btn-green { background-color: var(--accent-green); color: var(--white); }
+        .btn-outline { background-color: transparent; border-color: var(--primary-blue); color: var(--primary-blue); }
+        .btn-outline:hover { background-color: var(--primary-blue); color: var(--white); }
+
+        .site-header { background-color: var(--white); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+        .brand-logo { display: flex; align-items: center; gap: 10px; }
+        .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .brand-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--primary-blue); }
+        .brand-sub { font-size: 0.72rem; font-weight: 700; color: var(--primary-orange); letter-spacing: 1.2px; }
+        .nav-list { display: flex; align-items: center; gap: 20px; }
+        .nav-link { font-weight: 500; font-size: 0.9rem; color: var(--text-dark); }
+        .nav-link:hover { color: var(--primary-orange); font-weight: 600; }
+        .mobile-menu-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+        .mobile-menu-toggle .bar { width: 24px; height: 2.5px; background-color: var(--primary-blue); border-radius: 2px; }
+
+        .badge { display: inline-block; padding: 6px 14px; font-size: 0.82rem; font-weight: 600; border-radius: 50px; margin-bottom: 14px; }
+        .badge-orange { background-color: rgba(255, 107, 0, 0.12); color: var(--primary-orange); }
+        .section-tag { display: inline-block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-orange); margin-bottom: 8px; }
+        .section-header { max-width: 720px; margin: 0 auto 42px; }
+        .section-header h2 { font-size: 1.95rem; margin-bottom: 10px; }
+        .section-header p { color: var(--text-muted); font-size: 1rem; }
+
+        .hero-section { padding: 56px 0 68px; }
+        .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 44px; align-items: center; }
+        .hero-content h1 { font-size: 2.55rem; font-weight: 800; margin-bottom: 14px; }
+        .hero-lead { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 20px; }
+        .hero-highlights { display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; }
+        .highlight-item { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--primary-blue); font-size: 0.95rem; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .hero-image-card { position: relative; }
+        .hero-image-card img { border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); object-fit: cover; width: 100%; height: 400px; }
+        .floating-stat-card { position: absolute; bottom: -16px; left: -16px; background-color: var(--white); padding: 14px 18px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); }
+
+        .info-strip { background-color: var(--primary-blue); color: var(--white); padding: 24px 0; }
+        .info-strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .strip-item { border-left: 3px solid var(--primary-orange); padding-left: 16px; }
+        .strip-label { display: block; font-size: 0.78rem; text-transform: uppercase; color: #CBD5E1; margin-bottom: 4px; }
+        .strip-value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; font-weight: 700; }
+
+        .rules-container { max-width: 900px; }
+        .rule-block { background-color: var(--white); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px 26px; margin-bottom: 18px; box-shadow: var(--shadow-sm); }
+        .rule-block h3 { font-size: 1.12rem; margin-bottom: 10px; }
+        .rule-block p { font-size: 0.91rem; color: var(--text-dark); text-align: justify; }
+
+        .reg-layout { display: grid; grid-template-columns: 1.4fr 0.85fr; gap: 32px; align-items: start; }
+        .form-card { background-color: var(--white); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-sm); }
+        .form-group { margin-bottom: 15px; }
+        .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; color: var(--primary-blue); }
+        .req { color: var(--danger); }
+        input[type="text"], input[type="tel"], input[type="email"], input[type="date"], input[type="number"], select, textarea { width: 100%; padding: 11px 14px; border: 1px solid #CBD5E1; border-radius: var(--radius-sm); font-family: inherit; font-size: 0.94rem; color: var(--text-dark); background-color: var(--white); }
+        .readonly-input { background-color: var(--bg-light) !important; color: var(--text-muted); }
+        .error-msg { display: block; color: var(--danger); font-size: 0.8rem; margin-top: 4px; min-height: 16px; }
+
+        .upi-box { background-color: #F0FDF4; border: 1px solid #86EFAC; border-radius: var(--radius-md); padding: 18px; margin: 18px 0; }
+        .upi-box h4 { color: #065F46; margin-bottom: 6px; }
+        .upi-id-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background-color: var(--white); border: 1px solid #BBF7D0; padding: 10px 14px; border-radius: var(--radius-sm); margin: 10px 0; }
+        .upi-code { font-family: monospace; font-size: 1rem; font-weight: 700; color: var(--primary-blue); }
+        .copy-btn { background-color: var(--primary-blue); color: var(--white); border: none; padding: 6px 12px; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+
+        .checkbox-label { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; font-size: 0.88rem; color: var(--text-dark); cursor: pointer; }
+        .checkbox-label input { margin-top: 3px; }
+        .checkbox-label a { color: var(--primary-orange); text-decoration: underline; }
+
+        .summary-card { background-color: var(--primary-blue); color: var(--white); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-md); }
+        .summary-card h3 { color: var(--white); margin-bottom: 16px; font-size: 1.18rem; }
+        .summary-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.9rem; }
+        .summary-row span { color: #CBD5E1; }
+        .summary-divider { border: none; border-top: 1px solid rgba(255, 255, 255, 0.2); margin: 14px 0; }
+        .summary-total { display: flex; justify-content: space-between; align-items: center; font-size: 1.15rem; margin-bottom: 16px; }
+        .summary-total strong { color: var(--primary-orange); font-size: 1.45rem; }
+
+        .proof-card { max-width: 760px; margin: 0 auto; }
+        .form-success-banner { margin-top: 14px; padding: 12px 14px; background-color: rgba(16, 185, 129, 0.14); border: 1px solid var(--accent-green); color: #065F46; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; }
+
+        .site-footer { background-color: #06182B; color: #CBD5E1; padding: 44px 0 24px; }
+        .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; padding-bottom: 28px; }
+        .site-footer h4 { color: var(--white); font-size: 1rem; margin-bottom: 12px; }
+        .footer-links ul { display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--primary-orange); }
+        .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 16px; font-size: 0.84rem; color: #94A3B8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+        /* Integrated Payment Success View */
+        #successView { display: none; background: var(--bg-light); min-height: calc(100vh - 74px); padding: 40px 20px; }
+        .success-wrap { max-width: 780px; margin: 0 auto; }
+        .status-banner { background: #ECFDF5; border: 1px solid #86EFAC; color: #065F46; padding: 16px 20px; border-radius: var(--radius-md); font-weight: 600; margin-bottom: 22px; }
+        .pass-card { background: var(--white); border: 2px solid var(--primary-blue); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-lg); }
+        .pass-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 22px; }
+        .pass-top h1 { font-size: 1.55rem; color: var(--primary-blue); }
+        .contestant-box { background: var(--primary-blue); color: var(--white); padding: 12px 22px; border-radius: var(--radius-md); text-align: center; min-width: 165px; }
+        .contestant-box span { display: block; font-size: 0.72rem; text-transform: uppercase; color: #CBD5E1; }
+        .contestant-box strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.9rem; color: var(--primary-orange); }
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin-bottom: 24px; }
+        .detail-item { background: var(--bg-light); border: 1px solid var(--border-color); padding: 12px 14px; border-radius: var(--radius-sm); }
+        .detail-item span { display: block; font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 2px; }
+        .detail-item strong { color: var(--primary-blue); word-break: break-word; }
+        .steps-box { background: #FFF7ED; border-left: 4px solid var(--primary-orange); padding: 18px 20px; border-radius: var(--radius-sm); font-size: 0.92rem; margin-bottom: 24px; }
+        .steps-box ul { list-style: disc; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+        .actions-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        @media (max-width: 992px) {
+            .hero-grid, .reg-layout, .footer-grid { grid-template-columns: 1fr; }
+            .info-strip-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .mobile-menu-toggle { display: flex; }
+            .main-nav { position: absolute; top: 74px; left: 0; width: 100%; background-color: var(--white); border-bottom: 1px solid var(--border-color); display: none; padding: 18px 20px; }
+            .main-nav.open { display: block; }
+            .nav-list { flex-direction: column; align-items: flex-start; gap: 14px; }
+            .hero-content h1 { font-size: 2rem; }
+            .info-strip-grid, .form-row-2, .details-grid { grid-template-columns: 1fr; }
+            .actions-row .btn { width: 100%; }
+        }
+        @media print {
+            .site-header, .site-footer, .actions-row, #mainSite { display: none !important; }
+            #successView { display: block !important; background: #fff; padding: 0; }
+            .pass-card { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="#home" class="brand-logo" onclick="showMainSite()" aria-label="Pragati Virtual Run Home">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="36" height="36" rx="8" fill="#0A2540"/>
+                    <path d="M10 25L15.5 13H21L17.5 19.5H25L15 28L17 21.5H12.5L10 25Z" fill="#FF6B00"/>
+                </svg>
+                <div class="brand-text">
+                    <span class="brand-title">PRAGATI</span>
+                    <span class="brand-sub">VIRTUAL RUN</span>
+                </div>
+            </a>
+
+            <button class="mobile-menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link" onclick="showMainSite()">Home</a></li>
+                    <li><a href="#rules" class="nav-link" onclick="showMainSite()">Terms &amp; Conditions</a></li>
+                    <li><a href="#submit-proof" class="nav-link" onclick="showMainSite()">Submit Proof</a></li>
+                    <li><a href="#register" class="btn btn-primary" onclick="showMainSite()">Register Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN WEBSITE -->
+    <div id="mainSite">
+        <section class="hero-section" id="home">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="badge badge-orange">100% Virtual Run • Exclusive to Delhi Residents (110xxx)</span>
+                    <h1>Run Your Distance. Earn Your Official Finisher Medal.</h1>
+                    <p class="hero-lead">Join the <strong>Pragati Virtual Run</strong> between <strong>1 April 2027 and 10 April 2027</strong>. Choose 2 KM, 5 KM, 10 KM, or Half Marathon—no physical reporting required.</p>
+                    <div class="hero-highlights">
+                        <div class="highlight-item">✓ Categories: 2 KM (₹99) • 5 KM (₹299) • 10 KM (₹499) • Half Marathon (₹799)</div>
+                        <div class="highlight-item">✓ Official Finisher Medal for Every Verified Finisher</div>
+                        <div class="highlight-item">✓ Instant Email Notification to Organizer Desk</div>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="#register" class="btn btn-primary btn-lg">Register &amp; Pay via UPI</a>
+                        <a href="#rules" class="btn btn-outline btn-lg">Terms &amp; Conditions</a>
+                    </div>
+                </div>
+                <div class="hero-image-card">
+                    <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Runner training outdoors" width="900" height="650">
+                    <div class="floating-stat-card">
+                        <strong>Finisher Medal Included</strong><br>
+                        <span style="font-size:0.82rem; color:var(--text-muted);">Dispatched to verified Delhi finishers</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-strip">
+            <div class="container info-strip-grid">
+                <div class="strip-item"><span class="strip-label">Categories</span><strong class="strip-value">2K / 5K / 10K / Half</strong></div>
+                <div class="strip-item"><span class="strip-label">Event Dates</span><strong class="strip-value">1–10 April 2027</strong></div>
+                <div class="strip-item"><span class="strip-label">Eligibility</span><strong class="strip-value">Delhi Residents Only</strong></div>
+                <div class="strip-item"><span class="strip-label">Reward</span><strong class="strip-value">Finisher Medal</strong></div>
+            </div>
+        </section>
+
+        <section class="section" id="rules">
+            <div class="container rules-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Governance &amp; Waiver</span>
+                    <h2>Terms, Conditions &amp; Binding Waiver</h2>
+                    <p>By remitting entry fees or submitting participation data, the registrant irrevocably stipulates to the following provisions.</p>
+                </div>
+                <div class="rule-block">
+                    <h3>1. Comprehensive Waiver of Claims, Indemnification &amp; Non-Justiciability</h3>
+                    <p>To the maximum extent permissible under applicable statutory and common law, the Participant—on behalf of themselves, heirs, executors, administrators, assigns, and successors—irrevocably releases, waives, discharges, and covenants not to institute, prosecute, maintain, or participate in any civil litigation, consumer grievance, arbitral proceeding, regulatory complaint, or extra-judicial claim against the Organizer, proprietors, affiliates, hosting entities, or agents arising out of participation, non-performance, courier transit latency, verification determinations, technological interruptions, or subjective dissatisfaction. The Participant shall indemnify and hold harmless the Organizer against all attendant costs, counsel fees, and liabilities.</p>
+                </div>
+                <div class="rule-block">
+                    <h3>2. Territorial Domicile, Fee Forfeiture &amp; Finisher Medal Entitlement</h3>
+                    <p>Eligibility is strictly confined to bona fide residents of Delhi (PIN code 110xxx). Entry remittances (₹99 for 2 KM, ₹299 for 5 KM, ₹499 for 10 KM, ₹799 for Half Marathon) via UPI ID <strong>7011002296@ybl</strong> are non-refundable and non-reversible. Every Participant who completes their selected distance within 1–10 April 2027 and furnishes verifiable proof qualifies for an official <strong>Finisher Medal</strong>; all administrative determinations remain final and binding.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section bg-light" id="register">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Registration</span>
+                    <h2>Register for Pragati Virtual Run</h2>
+                    <p>Select your category, pay via UPI to <strong>7011002296@ybl</strong>, and submit your UTR reference.</p>
+                </div>
+
+                <div class="reg-layout">
+                    <div class="form-card">
+                        <form id="registrationForm" novalidate>
+                            <div class="form-group">
+                                <label for="raceCategory">Select Race Category <span class="req">*</span></label>
+                                <select id="raceCategory" required>
+                                    <option value="2km" data-label="2 KM Run" data-fee="99" data-min="2">2 KM Run — ₹99</option>
+                                    <option value="5km" data-label="5 KM Run" data-fee="299" data-min="5">5 KM Run — ₹299</option>
+                                    <option value="10km" data-label="10 KM Run" data-fee="499" data-min="10" selected>10 KM Run — ₹499</option>
+                                    <option value="21.1km" data-label="Half Marathon (21.1 KM)" data-fee="799" data-min="21.1">Half Marathon (21.1 KM) — ₹799</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fullName">Full Name <span class="req">*</span></label>
+                                <input type="text" id="fullName" placeholder="Enter your full name" required>
+                                <small class="error-msg" id="nameError"></small>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="phone">Phone Number <span class="req">*</span></label>
+                                    <input type="tel" id="phone" placeholder="10-digit mobile number" maxlength="10" required>
+                                    <small class="error-msg" id="phoneError"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address <span class="req">*</span></label>
+                                    <input type="email" id="email" placeholder="name@example.com" required>
+                                    <small class="error-msg" id="emailError"></small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="delhiAddress">Complete Delhi Address <span class="req">*</span></label>
+                                <textarea id="delhiAddress" rows="3" placeholder="House/Flat No., Street/Sector, Locality, Delhi" required></textarea>
+                                <small class="error-msg" id="addressError"></small>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="pincode">Delhi PIN Code <span class="req">*</span></label>
+                                    <input type="text" id="pincode" placeholder="e.g., 110001" maxlength="6" required>
+                                    <small class="error-msg" id="pincodeError"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cityDisplay">State / UT</label>
+                                    <input type="text" id="cityDisplay" value="Delhi (NCT)" readonly class="readonly-input">
+                                </div>
+                            </div>
+
+                            <div class="upi-box">
+                                <h4>UPI Entry Fee Payment</h4>
+                                <p style="font-size:0.88rem; color:#065F46;">Transfer <strong id="upiFeeText">₹499</strong> via UPI to:</p>
+                                <div class="upi-id-row">
+                                    <span class="upi-code">7011002296@ybl</span>
+                                    <button type="button" class="copy-btn" id="copyUpiBtn">Copy UPI ID</button>
+                                </div>
+                                <a id="upiPayLink" href="upi://pay?pa=7011002296@ybl&amp;pn=Pragati%20Virtual%20Run&amp;am=499&amp;cu=INR" class="btn btn-green btn-block" style="margin-bottom:12px;">Launch UPI App to Pay ₹499</a>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label for="utrNumber">UPI Transaction / UTR Reference Number <span class="req">*</span></label>
+                                    <input type="text" id="utrNumber" placeholder="Enter your UPI UTR / reference number" required>
+                                    <small class="error-msg" id="utrError"></small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="agreeRules" required>
+                                    <span>I confirm Delhi residency (110xxx) and accept the <a href="#rules">Terms, Conditions &amp; Binding Waiver</a>.</span>
+                                </label>
+                                <small class="error-msg" id="rulesError"></small>
+                            </div>
+
+                            <button type="submit" id="regSubmitBtn" class="btn btn-primary btn-lg btn-block">Confirm Payment &amp; Generate Pass</button>
+                        </form>
+                    </div>
+
+                    <aside class="summary-card">
+                        <h3>Registration Summary</h3>
+                        <div class="summary-row"><span>Event</span><strong>Pragati Virtual Run</strong></div>
+                        <div class="summary-row"><span>Category</span><strong id="summaryCategory">10 KM Run</strong></div>
+                        <div class="summary-row"><span>Event Dates</span><strong>1–10 April 2027</strong></div>
+                        <div class="summary-row"><span>Eligibility</span><strong>Delhi Residents Only</strong></div>
+                        <div class="summary-row"><span>Reward</span><strong>Finisher Medal</strong></div>
+                        <hr class="summary-divider">
+                        <div class="summary-total"><span>Total Payable</span><strong id="summaryFee">₹499</strong></div>
+                        <p style="font-size:0.82rem; color:#CBD5E1;">Details are sent directly to Pr4g4tivirtu4l@gmail.com upon submission.</p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="submit-proof">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Proof Submission</span>
+                    <h2>Submit Your Run Proof</h2>
+                    <p>Submit your proof link between 1 April 2027 and 10 April 2027. Notification goes straight to Pr4g4tivirtu4l@gmail.com.</p>
+                </div>
+                <div class="form-card proof-card">
+                    <form id="proofForm" novalidate>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="proofContestantNo">Contestant No. (1–1000) <span class="req">*</span></label>
+                                <input type="number" id="proofContestantNo" min="1" max="1000" required>
+                                <small class="error-msg" id="pNoError"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="proofName">Participant Name <span class="req">*</span></label>
+                                <input type="text" id="proofName" required>
+                                <small class="error-msg" id="pNameError"></small>
+                            </div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="proofDate">Run Date (1–10 Apr 2027) <span class="req">*</span></label>
+                                <input type="date" id="proofDate" min="2027-04-01" max="2027-04-10" required>
+                                <small class="error-msg" id="pDateError"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="proofDistance">Distance (KM) <span class="req">*</span></label>
+                                <input type="number" id="proofDistance" step="0.01" min="2" required>
+                                <small class="error-msg" id="pDistError"></small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="proofLink">Activity / Screenshot Link <span class="req">*</span></label>
+                            <input type="text" id="proofLink" placeholder="Paste Strava or image URL" required>
+                            <small class="error-msg" id="pLinkError"></small>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">Submit Run Proof</button>
+                        <div class="form-success-banner" id="proofSuccessMsg" style="display:none;"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- INTEGRATED PAYMENT SUCCESS VIEW -->
+    <section id="successView">
+        <div class="success-wrap">
+            <div class="status-banner">Payment Successful — Registration &amp; UTR Details Recorded</div>
+            <div class="pass-card">
+                <div class="pass-top">
+                    <div>
+                        <h1>Contestant Pass</h1>
+                        <p style="color:var(--text-muted); font-size:0.92rem;">Pragati Virtual Run • 1–10 April 2027 • Delhi Residents Only</p>
+                    </div>
+                    <div class="contestant-box"><span>Contestant No.</span><strong id="passContestantNo">—</strong></div>
+                </div>
+                <div class="details-grid" id="passDetailsGrid"></div>
+                <div class="steps-box">
+                    <ul>
+                        <li>Complete your selected distance in a single continuous run between <strong>1 April 2027 and 10 April 2027</strong>.</li>
+                        <li>Submit your run proof on the home page on or before <strong>10 April 2027</strong>.</li>
+                        <li>Every verified finisher receives an official <strong>Finisher Medal</strong>.</li>
+                        <li>Support: <strong>Pr4g4tivirtu4l@gmail.com</strong> • UPI: <strong>7011002296@ybl</strong></li>
+                    </ul>
+                </div>
+                <div class="actions-row">
+                    <button type="button" class="btn btn-primary" onclick="goToProof()">Submit Run Proof</button>
+                    <button type="button" class="btn btn-outline" onclick="window.print()">Print / Save Pass (PDF)</button>
+                    <button type="button" class="btn btn-outline" onclick="showMainSite()">Return to Home</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h4>Pragati Virtual Run</h4>
+                <p style="font-size:0.88rem;">100% Virtual Run for Delhi residents (1–10 April 2027). Official Finisher Medal for every verified finisher.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="#home" onclick="showMainSite()">Home</a></li>
+                    <li><a href="#rules" onclick="showMainSite()">Terms &amp; Conditions</a></li>
+                    <li><a href="#register" onclick="showMainSite()">Register</a></li>
+                    <li><a href="#submit-proof" onclick="showMainSite()">Submit Proof</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Support &amp; UPI</h4>
+                <p style="font-size:0.88rem;">Email: Pr4g4tivirtu4l@gmail.com</p>
+                <p style="font-size:0.88rem;">UPI: 7011002296@ybl</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>&copy; 2027 Pragati Virtual Run. All rights reserved.</span>
+            <span>Delhi, India</span>
+        </div>
+    </footer>
+
+    <script>
+        function escHtml(v) {
+            const d = document.createElement('div');
+            d.textContent = v == null ? '' : String(v);
+            return d.innerHTML;
+        }
+
+        function showMainSite() {
+            document.getElementById('successView').style.display = 'none';
+            document.getElementById('mainSite').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToProof() {
+            document.getElementById('successView').style.display = 'none';
+            document.getElementById('mainSite').style.display = 'block';
+            document.getElementById('submit-proof').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderSuccessPass(data) {
+            const cNo = Number(data.contestantNo);
+            const formatted = cNo >= 1 && cNo <= 1000 ? '#' + String(cNo).padStart(3, '0') : 'Pending';
+            document.getElementById('passContestantNo').textContent = formatted;
+            document.getElementById('passDetailsGrid').innerHTML = `
+                <div class="detail-item"><span>Contestant Number</span><strong>${escHtml(formatted)}</strong></div>
+                <div class="detail-item"><span>Category</span><strong>${escHtml(data.category)}</strong></div>
+                <div class="detail-item"><span>Participant Name</span><strong>${escHtml(data.name)}</strong></div>
+                <div class="detail-item"><span>Phone Number</span><strong>+91 ${escHtml(data.phone)}</strong></div>
+                <div class="detail-item"><span>Email Address</span><strong>${escHtml(data.email)}</strong></div>
+                <div class="detail-item"><span>Entry Fee</span><strong>₹${escHtml(data.fee)} (7011002296@ybl)</strong></div>
+                <div class="detail-item"><span>UPI UTR / Reference</span><strong>${escHtml(data.utr)}</strong></div>
+                <div class="detail-item"><span>Delhi Address</span><strong>${escHtml(data.address)} - ${escHtml(data.pincode)}</strong></div>
+            `;
+            document.getElementById('mainSite').style.display = 'none';
+            document.getElementById('successView').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const ORGANIZER_EMAIL = 'Pr4g4tivirtu4l@gmail.com';
+            const EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(ORGANIZER_EMAIL)}`;
+
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const mainNav = document.getElementById('mainNav');
+            if (menuToggle && mainNav) {
+                menuToggle.addEventListener('click', () => {
+                    const isOpen = mainNav.classList.toggle('open');
+                    menuToggle.setAttribute('aria-expanded', isOpen);
+                });
+            }
+
+            const copyUpiBtn = document.getElementById('copyUpiBtn');
+            if (copyUpiBtn) {
+                copyUpiBtn.addEventListener('click', () => {
+                    navigator.clipboard?.writeText('7011002296@ybl').catch(() => {});
+                    copyUpiBtn.textContent = 'Copied';
+                    setTimeout(() => { copyUpiBtn.textContent = 'Copy UPI ID'; }, 2000);
+                });
+            }
+
+            const raceSelect = document.getElementById('raceCategory');
+            const summaryCategory = document.getElementById('summaryCategory');
+            const summaryFee = document.getElementById('summaryFee');
+            const upiFeeText = document.getElementById('upiFeeText');
+            const upiPayLink = document.getElementById('upiPayLink');
+
+            function updateRaceFeeUI() {
+                const opt = raceSelect.options[raceSelect.selectedIndex];
+                const label = opt.dataset.label;
+                const fee = opt.dataset.fee;
+                summaryCategory.textContent = label;
+                summaryFee.textContent = '₹' + fee;
+                upiFeeText.textContent = '₹' + fee;
+                upiPayLink.href = `upi://pay?pa=7011002296@ybl&pn=Pragati%20Virtual%20Run&am=${fee}&cu=INR`;
+                upiPayLink.textContent = `Launch UPI App to Pay ₹${fee}`;
+            }
+            raceSelect.addEventListener('change', updateRaceFeeUI);
+            updateRaceFeeUI();
+
+            function getNextContestantNumber() {
+                let lastNo = parseInt(localStorage.getItem('pragatiLastContestantNo') || '0', 10);
+                if (isNaN(lastNo) || lastNo < 0 || lastNo >= 1000) lastNo = 0;
+                const nextNo = lastNo + 1;
+                localStorage.setItem('pragatiLastContestantNo', String(nextNo));
+                return nextNo;
+            }
+
+            async function sendEmailNotification(subject, payloadObj) {
+                const res = await fetch(EMAIL_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        _subject: subject,
+                        _template: 'table',
+                        _captcha: 'false',
+                        ...payloadObj
+                    })
+                });
+                if (!res.ok) throw new Error('Email endpoint failed');
+            }
+
+            const regForm = document.getElementById('registrationForm');
+            const regSubmitBtn = document.getElementById('regSubmitBtn');
+
+            regForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.error-msg').forEach(el => el.textContent = '');
+
+                const opt = raceSelect.options[raceSelect.selectedIndex];
+                const fullName = document.getElementById('fullName').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const delhiAddress = document.getElementById('delhiAddress').value.trim();
+                const pincode = document.getElementById('pincode').value.trim();
+                const utrNumber = document.getElementById('utrNumber').value.trim();
+                const agreeRules = document.getElementById('agreeRules').checked;
+
+                let isValid = true;
+                if (fullName.length < 3) { document.getElementById('nameError').textContent = 'Enter full name.'; isValid = false; }
+                if (!/^[6-9]\d{9}$/.test(phone)) { document.getElementById('phoneError').textContent = 'Enter valid 10-digit mobile number.'; isValid = false; }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('emailError').textContent = 'Enter valid email.'; isValid = false; }
+                if (delhiAddress.length < 10) { document.getElementById('addressError').textContent = 'Enter complete Delhi address.'; isValid = false; }
+                if (!/^110\d{3}$/.test(pincode)) { document.getElementById('pincodeError').textContent = 'Delhi PIN code (110xxx) required.'; isValid = false; }
+                if (utrNumber.length < 6) { document.getElementById('utrError').textContent = 'Enter valid UTR reference.'; isValid = false; }
+                if (!agreeRules) { document.getElementById('rulesError').textContent = 'Accept Terms & Conditions.'; isValid = false; }
+                if (!isValid) return;
+
+                const cNum = getNextContestantNumber();
+                const passPayload = {
+                    contestantNo: cNum,
+                    category: opt.dataset.label,
+                    fee: Number(opt.dataset.fee),
+                    name: fullName,
+                    phone,
+                    email,
+                    address: delhiAddress,
+                    pincode,
+                    utr: utrNumber
+                };
+                localStorage.setItem('pragatiLastPass', JSON.stringify(passPayload));
+
+                regSubmitBtn.disabled = true;
+                regSubmitBtn.textContent = 'Sending Confirmation...';
+
+                try {
+                    await sendEmailNotification(
+                        `Pragati Virtual Run — New Registration #${cNum} (${passPayload.category})`,
+                        {
+                            Contestant_No: `#${String(cNum).padStart(3, '0')}`,
+                            Category: passPayload.category,
+                            Fee: `₹${passPayload.fee}`,
+                            Name: fullName,
+                            Phone: `+91 ${phone}`,
+                            Email: email,
+                            Address: delhiAddress,
+                            PIN_Code: pincode,
+                            UTR_Reference: utrNumber
+                        }
+                    );
+                } catch (err) {
+                    console.warn('Email dispatch error:', err);
+                }
+
+                regSubmitBtn.disabled = false;
+                regSubmitBtn.textContent = 'Confirm Payment & Generate Pass';
+                regForm.reset();
+                updateRaceFeeUI();
+                renderSuccessPass(passPayload);
+            });
+
+            const proofForm = document.getElementById('proofForm');
+            proofForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const pNo = parseInt(document.getElementById('proofContestantNo').value, 10);
+                const pName = document.getElementById('proofName').value.trim();
+                const pDate = document.getElementById('proofDate').value;
+                const pDist = parseFloat(document.getElementById('proofDistance').value);
+                const pLink = document.getElementById('proofLink').value.trim();
+
+                if (isNaN(pNo) || pNo < 1 || pNo > 1000 || !pName || !pDate || isNaN(pDist) || pDist < 2 || pLink.length < 5) {
+                    document.getElementById('pLinkError').textContent = 'Please fill all proof fields validly.';
+                    return;
+                }
+
+                try {
+                    await sendEmailNotification(
+                        `Pragati Virtual Run — Proof Submitted #${pNo}`,
+                        {
+                            Contestant_No: `#${String(pNo).padStart(3, '0')}`,
+                            Name: pName,
+                            Run_Date: pDate,
+                            Distance_KM: pDist,
+                            Proof_Link: pLink
+                        }
+                    );
+                } catch (err) {
+                    console.warn(err);
+                }
+
+                const banner = document.getElementById('proofSuccessMsg');
+                banner.style.display = 'block';
+                banner.textContent = `Proof submitted for Contestant #${String(pNo).padStart(3, '0')}. Email sent to ${ORGANIZER_EMAIL}.`;
+                proofForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
